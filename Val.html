@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be My Valentine 💘</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      color: #333;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 420px;
+      margin: auto;
+      padding: 30px 20px 60px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    button {
+      padding: 14px 22px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    .yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    .no {
+      background: #f1f1f1;
+      color: #555;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .reaction {
+      font-size: 1.2rem;
+      margin: 20px 0;
+    }
+
+    .gifts {
+      margin-top: 30px;
+    }
+
+    .gift-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .gift-buttons button {
+      background: white;
+    }
+
+    .gift {
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+      font-size: 1.05rem;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 0.9rem;
+      color: #666;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>💘 Will you be my Valentine, Quincy? 💘</h1>
+    <p>From your secret admirer 😉</p>
+
+    <div class="buttons">
+      <button class="yes" onclick="sayYes()">YES 💕</button>
+      <button class="no" onclick="sayNo()">NO 🙃</button>
+    </div>
+
+    <div id="reaction" class="reaction hidden"></div>
+
+    <div id="gifts" class="gifts hidden">
+      <h2>Your Valentine Gifts 🎁</h2>
+      <p>Click each one to open 👀</p>
+
+      <div class="gift-buttons">
+        <button onclick="showGift(1)">Gift 1 💝</button>
+        <button onclick="showGift(2)">Gift 2 💝</button>
+        <button onclick="showGift(3)">Gift 3 💝</button>
+      </div>
+
+      <div id="gift1" class="gift hidden">
+        💨 <strong>Cologne Of Your Choice</strong><br>
+        So you can smell just as good as you look 😍😘
+      </div>
+
+      <div id="gift2" class="gift hidden">
+        🎁 <strong>Personalized Gift Basket</strong><br>
+        A personalized gift basket made by me that consists of your favorite things like snacks, alcohol, and other little surprises that I think you’d enjoy 💋
+      </div>
+
+      <div id="gift3" class="gift hidden">
+        🍽️ <strong>Dinner At Your Favorite Restaurant</strong><br>
+        Get ready and pick any restaurant you want! Let’s vibe and enjoy the night ☺️
+      </div>
+    </div>
+
+    <footer>
+      Made just for you 💕 by Devonia ☺️
+    </footer>
+  </div>
+
+  <script>
+    let noCount = 0;
+
+    function sayYes() {
+      const reaction = document.getElementById("reaction");
+      reaction.innerHTML = "YAY!!! 💖 I knew you'd say yes 😍";
+      reaction.classList.remove("hidden");
+
+      document.getElementById("gifts").classList.remove("hidden");
+    }
+
+    function sayNo() {
+      const reaction = document.getElementById("reaction");
+      noCount++;
+
+      const messages = [
+        "Hmm… are you sure? 😏",
+        "That button seems broken… try again 😌",
+        "No isn’t really an option today 😘",
+        "Okay but like… YES looks better on you 💕"
+      ];
+
+      reaction.innerHTML = messages[Math.min(noCount - 1, messages.length - 1)];
+      reaction.classList.remove("hidden");
+    }
+
+    function showGift(num) {
+      document.getElementById("gift" + num).classList.toggle("hidden");
+    }
+  </script>
+</body>
+</html>
